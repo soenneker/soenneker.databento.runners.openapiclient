@@ -1,0 +1,1149 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Databento Historical HTTP API",
+    "version": "v0",
+    "description": "Client-maintained contract. Historical range requests and batch jobs can incur data charges."
+  },
+  "externalDocs": {
+    "url": "https://databento.com/docs/api-historical?lang=http"
+  },
+  "servers": [
+    {
+      "url": "https://hist.databento.com/v0"
+    }
+  ],
+  "security": [
+    {
+      "ApiKey": []
+    }
+  ],
+  "paths": {
+    "/metadata.list_publishers": {
+      "get": {
+        "operationId": "metadataListPublishers",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Publisher"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metadata.list_datasets": {
+      "get": {
+        "operationId": "metadataListDatasets",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/metadata.list_schemas": {
+      "get": {
+        "operationId": "metadataListSchemas",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/metadata.list_fields": {
+      "get": {
+        "operationId": "metadataListFields",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FieldDefinition"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "schema",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "encoding",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/metadata.list_unit_prices": {
+      "get": {
+        "operationId": "metadataListUnitPrices",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UnitPrices"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/metadata.get_dataset_condition": {
+      "get": {
+        "operationId": "metadataGetDatasetCondition",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DatasetCondition"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/metadata.get_dataset_range": {
+      "get": {
+        "operationId": "metadataGetDatasetRange",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DatasetRange"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/metadata.get_record_count": {
+      "get": {
+        "operationId": "metadataGetRecordCount",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "symbols",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schema",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stype_in",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ]
+      }
+    },
+    "/metadata.get_billable_size": {
+      "get": {
+        "operationId": "metadataGetBillableSize",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "symbols",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schema",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stype_in",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ]
+      }
+    },
+    "/metadata.get_cost": {
+      "get": {
+        "operationId": "metadataGetCost",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "number",
+                  "format": "double"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "symbols",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schema",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stype_in",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ]
+      }
+    },
+    "/timeseries.get_range": {
+      "post": {
+        "operationId": "timeseriesGetRange",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/RangeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/symbology.resolve": {
+      "post": {
+        "operationId": "symbologyResolve",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SymbologyResult"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/batch.submit_job": {
+      "post": {
+        "operationId": "batchSubmitJob",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchJob"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/batch.list_jobs": {
+      "get": {
+        "operationId": "batchListJobs",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BatchJobSummary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "states",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/batch.list_files": {
+      "get": {
+        "operationId": "batchListFiles",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BatchFile"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/batch.get_job_details": {
+      "get": {
+        "operationId": "batchGetJobDetails",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchJob"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/batch.download": {
+      "get": {
+        "operationId": "batchDownload",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filename",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Publisher": {
+        "type": "object",
+        "properties": {
+          "dataset": {
+            "type": "string"
+          },
+          "venue": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "publisher_id": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "FieldDefinition": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "UnitPrices": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string"
+          },
+          "unit_prices": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "format": "double"
+            }
+          }
+        }
+      },
+      "DatasetCondition": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "last_modified_date": {
+            "type": "string"
+          }
+        }
+      },
+      "SchemaRange": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          }
+        }
+      },
+      "DatasetRange": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SchemaRange"
+            }
+          }
+        }
+      },
+      "RangeRequest": {
+        "type": "object",
+        "required": [
+          "dataset",
+          "start"
+        ],
+        "properties": {
+          "dataset": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "symbols": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "stype_in": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "encoding": {
+            "type": "string"
+          },
+          "compression": {
+            "type": "string"
+          },
+          "stype_out": {
+            "type": "string"
+          },
+          "pretty_px": {
+            "type": "boolean"
+          },
+          "pretty_ts": {
+            "type": "boolean"
+          },
+          "map_symbols": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SymbolMapping": {
+        "type": "object",
+        "properties": {
+          "d0": {
+            "type": "string"
+          },
+          "d1": {
+            "type": "string"
+          },
+          "s": {
+            "type": "string"
+          }
+        }
+      },
+      "SymbologyResult": {
+        "type": "object",
+        "properties": {
+          "stype_in": {
+            "type": "string"
+          },
+          "stype_out": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "result": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/SymbolMapping"
+              }
+            }
+          },
+          "symbols": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "partial": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "not_found": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ResolveRequest": {
+        "type": "object",
+        "required": [
+          "dataset",
+          "symbols",
+          "stype_in",
+          "stype_out",
+          "start_date"
+        ],
+        "properties": {
+          "dataset": {
+            "type": "string"
+          },
+          "symbols": {
+            "type": "string"
+          },
+          "stype_in": {
+            "type": "string"
+          },
+          "stype_out": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          }
+        }
+      },
+      "BatchJob": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "user_id": {
+            "type": "string"
+          },
+          "api_key": {
+            "type": "string"
+          },
+          "dataset": {
+            "type": "string"
+          },
+          "symbols": {
+            "type": "string"
+          },
+          "stype_in": {
+            "type": "string"
+          },
+          "stype_out": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "encoding": {
+            "type": "string"
+          },
+          "compression": {
+            "type": "string"
+          },
+          "split_duration": {
+            "type": "string"
+          },
+          "packaging": {
+            "type": "string"
+          },
+          "delivery": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "ts_received": {
+            "type": "string"
+          },
+          "ts_queued": {
+            "type": "string"
+          },
+          "ts_process_start": {
+            "type": "string"
+          },
+          "ts_process_done": {
+            "type": "string"
+          },
+          "ts_expiration": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "split_size": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "pretty_px": {
+            "type": "boolean"
+          },
+          "pretty_ts": {
+            "type": "boolean"
+          },
+          "map_symbols": {
+            "type": "boolean"
+          },
+          "split_symbols": {
+            "type": "boolean"
+          },
+          "record_count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "billed_size": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "actual_size": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cost_usd": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "BatchRequest": {
+        "type": "object",
+        "required": [
+          "dataset",
+          "start",
+          "schema",
+          "encoding"
+        ],
+        "properties": {
+          "dataset": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "symbols": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "stype_in": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "encoding": {
+            "type": "string"
+          },
+          "compression": {
+            "type": "string"
+          },
+          "stype_out": {
+            "type": "string"
+          },
+          "pretty_px": {
+            "type": "boolean"
+          },
+          "pretty_ts": {
+            "type": "boolean"
+          },
+          "map_symbols": {
+            "type": "boolean"
+          },
+          "split_symbols": {
+            "type": "boolean"
+          },
+          "split_duration": {
+            "type": "string"
+          },
+          "split_size": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "delivery": {
+            "type": "string"
+          }
+        }
+      },
+      "BatchJobSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "ts_received": {
+            "type": "string"
+          }
+        }
+      },
+      "DownloadUrls": {
+        "type": "object",
+        "properties": {
+          "https": {
+            "type": "string"
+          },
+          "ftp": {
+            "type": "string"
+          }
+        }
+      },
+      "BatchFile": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string"
+          },
+          "hash": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "urls": {
+            "$ref": "#/components/schemas/DownloadUrls"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "API key as username with an empty password."
+      }
+    }
+  }
+}
